@@ -79,7 +79,7 @@ export default function ContactPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="udekwesundayifesinachi@gmail.com"
+              placeholder="you@example.com"
               className="w-full bg-[#0b0e14] border border-gray-800 rounded-lg p-3 text-xs text-white focus:border-blue-500 outline-none transition-colors"
             />
           </div>
