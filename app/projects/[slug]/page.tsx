@@ -54,6 +54,30 @@ function parseTools(tools?: string[] | string | null): string[] {
     .filter(Boolean);
 }
 
+function renderBulletItems(bulletLines: string[], listItemClass: string) {
+  return (
+    <ul className={`list-disc pl-5 space-y-2 ${listItemClass}`}>
+      {bulletLines.map((line, lineIndex) => {
+        const cleanLine = line.replace(/^\*\s+/, '');
+        const colonIndex = cleanLine.indexOf(':');
+
+        if (colonIndex > 0 && colonIndex < 45) {
+          const label = cleanLine.slice(0, colonIndex);
+          const rest = cleanLine.slice(colonIndex + 1).trim();
+          return (
+            <li key={lineIndex}>
+              <span className="font-semibold text-white">{label}:</span>{' '}
+              <span>{rest}</span>
+            </li>
+          );
+        }
+
+        return <li key={lineIndex}>{cleanLine}</li>;
+      })}
+    </ul>
+  );
+}
+
 function renderFormattedText(text: string, listItemClass = 'text-sm leading-relaxed') {
   const blocks = text.split(/\n\s*\n/).filter(Boolean);
 
@@ -69,25 +93,26 @@ function renderFormattedText(text: string, listItemClass = 'text-sm leading-rela
 
         if (isBulletBlock) {
           return (
-            <ul key={blockIndex} className={`list-disc pl-5 space-y-2 ${listItemClass}`}>
-              {lines.map((line, lineIndex) => {
-                const cleanLine = line.replace(/^\*\s+/, '');
-                const colonIndex = cleanLine.indexOf(':');
+            <div key={blockIndex}>
+              {renderBulletItems(lines, listItemClass)}
+            </div>
+          );
+        }
 
-                if (colonIndex > 0 && colonIndex < 45) {
-                  const label = cleanLine.slice(0, colonIndex);
-                  const rest = cleanLine.slice(colonIndex + 1).trim();
-                  return (
-                    <li key={lineIndex}>
-                      <span className="font-semibold text-white">{label}:</span>{' '}
-                      <span>{rest}</span>
-                    </li>
-                  );
-                }
+        const firstBulletIndex = lines.findIndex((line) => line.startsWith('* '));
+        if (firstBulletIndex > 0) {
+          const introLines = lines.slice(0, firstBulletIndex);
+          const bulletLines = lines.slice(firstBulletIndex);
 
-                return <li key={lineIndex}>{cleanLine}</li>;
-              })}
-            </ul>
+          return (
+            <div key={blockIndex} className="space-y-3">
+              {introLines.map((line, lineIndex) => (
+                <p key={lineIndex} className="leading-relaxed">
+                  {line}
+                </p>
+              ))}
+              {renderBulletItems(bulletLines, listItemClass)}
+            </div>
           );
         }
 
