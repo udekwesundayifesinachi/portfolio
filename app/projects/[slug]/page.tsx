@@ -92,11 +92,7 @@ function renderFormattedText(text: string, listItemClass = 'text-sm leading-rela
         const isBulletBlock = lines.every((line) => line.startsWith('* '));
 
         if (isBulletBlock) {
-          return (
-            <div key={blockIndex}>
-              {renderBulletItems(lines, listItemClass)}
-            </div>
-          );
+          return <div key={blockIndex}>{renderBulletItems(lines, listItemClass)}</div>;
         }
 
         const firstBulletIndex = lines.findIndex((line) => line.startsWith('* '));
